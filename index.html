@@ -262,6 +262,31 @@ h2{font-family:var(--display);font-weight:650;font-size:22px;letter-spacing:-.01
   .item .mais{grid-column:3;grid-row:1}
   .gaveta header,.gaveta .corpo{padding-left:20px;padding-right:20px}
 }
+
+.ler{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:22px 26px}
+.ler h2{font-size:17px}
+.ler ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 28px}
+.ler li{font-size:14.5px;color:var(--tinta-2);line-height:1.45}
+.ler li b{display:block;color:var(--tinta);font-weight:650;font-size:14.5px}
+.graf .meta b,.res .meta b{color:var(--tinta);font-weight:650}
+.resultados{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.res{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.res .topo{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:26px}
+.res .cat{font-size:13px;font-weight:650;color:var(--ardosia)}
+.res h3{font-size:16.5px;font-weight:650;line-height:1.3;margin-top:8px}
+.res .v{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.015em;margin:14px 0 12px;white-space:pre-line;overflow-wrap:anywhere}
+.res .meta{font-size:13.5px;color:var(--tinta-2);line-height:1.45;margin-bottom:16px}
+.res .lig{margin-top:auto}
+.prox{margin-top:16px;border-top:2px solid var(--petroleo)}
+.prox .linha{grid-template-columns:34px minmax(0,1.6fr) minmax(0,1fr) 20px}
+.prox .linha .nome small{font-size:13.5px;color:var(--tinta-2);line-height:1.4;margin-top:3px}
+.cats{margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.cats>div,.gloss>div{padding:14px 0;border-top:1px solid var(--linha)}
+.cats dt{font-weight:650}.cats dt span{font-weight:500;font-size:13px;color:var(--tinta-3);margin-left:6px}
+.cats dd,.gloss dd{margin:3px 0 0;color:var(--tinta-2);font-size:14.5px;line-height:1.45}
+.gloss{margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.gloss dt{font-family:var(--display);font-weight:650}
+@media (max-width:920px){.prox .linha{grid-template-columns:26px minmax(0,1fr) 16px}.prox .linha .uf::before{content:none}.ler{padding:18px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .col .barra,.hbar .faixa b{transform:none}
@@ -283,20 +308,16 @@ h2{font-family:var(--display);font-weight:650;font-size:22px;letter-spacing:-.01
     </div>
     <nav class="menu" aria-label="Seções do painel">
       <span class="trilho" aria-hidden="true"></span>
-      <button data-ir="geral"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5"/></svg>Visão geral</button>
       <button data-ir="bahia"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17V9M8 17V4M13 17v-6M18 17V7"/></svg>Bahia</button>
       <button data-ir="para"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17V6M8 17v-5M13 17V3M18 17v-7"/></svg>Pará</button>
-      <button data-ir="comparativo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h11M3 10h7M3 14h14"/></svg>Comparativo</button>
       <button data-ir="matriz"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 5h11M6 10h11M6 15h11"/><circle cx="2.8" cy="5" r=".6"/><circle cx="2.8" cy="10" r=".6"/><circle cx="2.8" cy="15" r=".6"/></svg>Matriz de indicadores</button>
     </nav>
     <p class="rodape-lado">Dados da planilha de monitoramento<br>Posição em 14/12/2026</p>
   </aside>
 
   <main id="conteudo">
-    <section class="vista" id="v-geral" aria-labelledby="t-geral"></section>
-    <section class="vista" id="v-bahia"></section>
+        <section class="vista" id="v-bahia"></section>
     <section class="vista" id="v-para"></section>
-    <section class="vista" id="v-comparativo"></section>
     <section class="vista" id="v-matriz"></section>
   </main>
 </div>
@@ -380,27 +401,6 @@ const ultimo=l=>{for(let i=5;i>=0;i--){const x=l.v[i];if(x&&x!=='-')return{v:x,p
 const conta=uf=>{const c={ok:0,feito:0,vazio:0};IND.forEach(i=>c[tipo(UF[uf].d[i.n].s)]++);return c};
 const txtConta=c=>[c.ok&&`${c.ok} no prazo`,c.feito&&`${c.feito} concluído${c.feito>1?'s':''}`,c.vazio&&`${c.vazio} sem status informado`].filter(Boolean).join(', ');
 
-/* ---------- visão geral ---------- */
-function resumoUF(uf,n){
-  const d=UF[uf].d[n];
-  const vals=d.l.map(l=>{const u=ultimo(l);return u?`${l.rot?esc(l.rot)+': ':''}${esc(u.v).replace(/\n/g,' | ')}${num(u.v)!==null?` <span style="color:var(--tinta-3)">(${u.p})</span>`:''}`:null}).filter(Boolean);
-  return `<span class="uf" data-uf="${UF[uf].nome}">${vals.length?`<span class="val">${vals.join('<br>')}</span>`:'<span class="val sem">Ainda sem dado</span>'}${selo(d.s)}</span>`;
-}
-function vGeral(){
-  const trilha=uf=>{const c=conta(uf);return `<div class="trilha"><div><h3><i style="background:${UF[uf].cor}"></i>${UF[uf].nome}</h3><p class="conta">${txtConta(c)}</p></div>
-   <div class="casas">${IND.map((i,k)=>`<button class="casa ${tipo(UF[uf].d[i.n].s)}" style="--i:${k}" data-ficha="${i.n}" data-dica="<b>${i.n}. ${esc(i.nome)}</b>${UF[uf].nome}: ${rotS(UF[uf].d[i.n].s)}" aria-label="Indicador ${i.n}, ${esc(i.nome)}, ${UF[uf].nome}: ${rotS(UF[uf].d[i.n].s)}">${i.n}</button>`).join('')}</div></div>`};
-  $('#v-geral').innerHTML=`
-  <header class="cab"><h1 id="t-geral">16 indicadores, duas redes estaduais</h1>
-   <p>Acompanhamento do Projeto EMI+EPT na Bahia e no Pará: o que está sendo medido, com qual meta e em que situação cada indicador se encontra.</p></header>
-  <div><div class="trilhas">${trilha('ba')}${trilha('pa')}</div>
-   <div class="legenda"><span class="selo ok">${ICO.ok}No prazo</span><span class="selo feito">${ICO.feito}Concluído</span><span class="selo vazio">${ICO.vazio}Sem status informado</span><span>Cada casa é um indicador. Clique para abrir a ficha.</span></div></div>
-  <div class="sec"><h2>Situação por indicador</h2><p>Último valor registrado em cada rede, organizado pelas categorias da matriz.</p>
-   ${CATS.map(c=>`<div class="grupo"><h3>${c}</h3><div class="colunas" aria-hidden="true"><span></span><span>Indicador</span><span><i style="background:var(--ba)"></i>Bahia</span><span><i style="background:var(--pa)"></i>Pará</span><span></span></div>
-    ${IND.filter(i=>i.cat===c).map(i=>`<button class="linha" data-ficha="${i.n}"><span class="n">${i.n}</span><span class="nome">${esc(i.nome)}<small>${esc(i.per)}</small></span>${resumoUF('ba',i.n)}${resumoUF('pa',i.n)}<svg class="seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>`).join('')}</div>`).join('')}
-  </div>
-  <p class="nota">Nos campos mensais, o traço indica mês sem medição registrada na planilha; campos vazios ainda não foram preenchidos.</p>`;
-}
-
 /* ---------- página por estado ---------- */
 function grafico(uf,ind,l){
   const max=100;
@@ -409,44 +409,32 @@ function grafico(uf,ind,l){
     const ab=l.lim!==null&&n<l.lim;
     return `<button class="col" style="--i:${k}" data-dica="<b>${PER[k]}: ${esc(x)}</b>${l.lim!==null?(ab?'Abaixo':'Dentro')+' da referência de '+l.lim+'%':UF[uf].nome}" aria-label="${PER[k]}: ${esc(x)}${ab?', abaixo da meta':''}"><span class="rot${ab?' abaixo':''}" style="bottom:calc(${n/max*100}% + 5px)">${esc(x)}</span><span class="barra" style="height:${n/max*100}%;background:${UF[uf].cor}"></span></button>`}).join('');
   return `<article class="graf"><div class="topo"><h3>${ind.n}. ${esc(ind.nome)}${l.rot?`<br><span style="font-weight:500;color:var(--tinta-2)">${esc(l.rot)}</span>`:''}</h3>${selo(UF[uf].d[ind.n].s)}</div>
-   <p class="meta">Meta: ${esc(l.meta||ind.meta)}</p>
+   <p class="meta"><b>O que mede:</b> ${esc(ind.det)}</p><p class="meta"><b>Meta:</b> ${esc(l.meta||ind.meta)}</p>
    <div class="plot" role="group" aria-label="Valores por período">${l.lim!==null?`<div class="lim" style="bottom:${l.lim}%"><span>meta ${l.lim}%</span></div>`:''}${cols}</div>
    <div class="eixo" aria-hidden="true">${PER.map(p=>`<span>${p==='1º semestre'?'1º sem.':p}</span>`).join('')}</div>
    <button class="lig abrir" data-ficha="${ind.n}">Abrir ficha do indicador</button></article>`;
 }
+const temNum=x=>/\d/.test(x||'');
+const SETA='<svg class="seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 function vEstado(uf){
-  const U=UF[uf],c=conta(uf);
-  const outros=IND.filter(i=>!i.graf);
+  const U=UF[uf];
+  const proc=IND.filter(i=>i.graf), outros=IND.filter(i=>!i.graf);
+  const com=outros.filter(i=>temNum(U.d[i.n].l[0].v[0])), prev=outros.filter(i=>!temNum(U.d[i.n].l[0].v[0]));
   $('#v-'+(uf==='ba'?'bahia':'para')).innerHTML=`
-  <header class="cab"><h1>${U.nome}</h1><p>${txtConta(c)}, de um total de 16 indicadores acompanhados na rede estadual.</p></header>
-  <div><h2>Indicadores de processo</h2><p style="margin-top:6px;color:var(--tinta-2);max-width:70ch">Medidos ao longo do ano. A linha tracejada marca a meta; o triângulo sinaliza valor abaixo dela.</p>
-   <div class="graficos">${IND.filter(i=>i.graf).map(i=>U.d[i.n].l.map(l=>grafico(uf,i,l)).join('')).join('')}</div></div>
-  <div class="sec"><h2>Demais indicadores</h2><p>Medições anuais, semestrais ou bianuais.</p>
-   ${CATS.filter(c=>outros.some(i=>i.cat===c)).map(c=>`<div class="grupo"><h3>${c}</h3>${outros.filter(i=>i.cat===c).map(i=>{const u=ultimo(U.d[i.n].l[0]);
-     return `<button class="linha" data-ficha="${i.n}" style="grid-template-columns:34px minmax(0,1.3fr) minmax(0,1.3fr) 20px"><span class="n">${i.n}</span><span class="nome">${esc(i.nome)}<small>${esc(i.per)}</small></span><span class="uf" data-uf="${U.nome}">${u?`<span class="val" style="white-space:pre-line">${esc(u.v)}</span>`:'<span class="val sem">Ainda sem dado</span>'}${selo(U.d[i.n].s)}</span><svg class="seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>`}).join('')}</div>`).join('')}
-  </div>`;
-}
-
-/* ---------- comparativo ---------- */
-function vComp(){
-  let k=0;
-  const bloco=i=>{
-    const linhas=[];['ba','pa'].forEach(uf=>UF[uf].d[i.n].l.forEach(l=>linhas.push({uf,l})));
-    const pers=PER.map((p,x)=>({p,x})).filter(o=>linhas.some(r=>num(r.l.v[o.x])!==null));
-    return `<article class="comp"><h3>${i.n}. ${esc(i.nome)}</h3><p class="meta">Meta: ${esc(i.meta)}</p>
-    ${pers.map(o=>`<div class="par"><span class="per">${o.p}</span><div class="hb">${linhas.map(r=>{const x=r.l.v[o.x],n=num(x);
-      const nome=UF[r.uf].nome+(r.l.rot?' ('+r.l.rot.toLowerCase()+')':'');
-      if(n===null) return `<div class="hbar"><div class="faixa"></div><span class="t"><span>${nome}: sem medição</span></span></div>`;
-      return `<div class="hbar" style="--i:${k++}" data-dica="<b>${nome}</b>${o.p}: ${esc(x)}${r.l.lim!==null?' (meta '+r.l.lim+'%)':''}"><div class="faixa"><b style="width:${n}%;background:${UF[r.uf].cor}"></b>${r.l.lim!==null?`<u style="left:${r.l.lim}%"></u>`:''}</div><span class="t"><b>${esc(x)}</b> <span>${nome}</span></span></div>`}).join('')}</div></div>`).join('')}
-    </article>`};
-  const ctx=[9,10,11,12].map(n=>IND[n-1]);
-  $('#v-comparativo').innerHTML=`
-  <header class="cab"><h1>Bahia e Pará lado a lado</h1><p>Os quatro indicadores de processo nos períodos em que houve medição, seguidos do retrato de oferta e trajetória de cada rede.</p></header>
-  <div><div class="chave"><span><i style="background:var(--ba)"></i>Bahia</span><span><i style="background:var(--pa)"></i>Pará</span><span><span class="tr"></span>Meta do indicador</span></div>
-   ${IND.filter(i=>i.graf).map(bloco).join('')}</div>
-  <div class="sec"><h2>Oferta e trajetória</h2><p>Valores como registrados na planilha. As redes informam esses dados em formatos diferentes, por isso aparecem em texto e não em barras.</p>
-   <div class="lado-a-lado"><div class="r"><span>Indicador</span><span><i style="background:var(--ba)"></i>Bahia</span><span><i style="background:var(--pa)"></i>Pará</span></div>
-   ${ctx.map(i=>{const a=ultimo(UF.ba.d[i.n].l[0]),b=ultimo(UF.pa.d[i.n].l[0]);return `<div class="r"><button class="lig q" data-ficha="${i.n}" style="text-align:left">${i.n}. ${esc(i.nome)}</button><span class="v${a?'':' sem'}">${a?esc(a.v):'Ainda sem dado'}</span><span class="v${b?'':' sem'}">${b?esc(b.v):'Ainda sem dado'}</span></div>`}).join('')}</div></div>`;
+  <header class="cab"><h1>${U.nome}</h1><p>Acompanhamento do Projeto EMI+EPT na rede estadual. ${proc.length+com.length} dos 16 indicadores já têm resultado registrado; os demais dependem de medições anuais, semestrais ou bianuais que ainda não aconteceram ou não foram lançadas.</p></header>
+  <div class="ler"><h2>Como ler esta página</h2><ul>
+    <li><b>Barra</b>Valor registrado em cada período de medição.</li>
+    <li><b>Linha tracejada</b>Meta pactuada para o indicador.</li>
+    <li><b>Triângulo</b>Valor abaixo da meta naquele período.</li>
+    <li><b>Traço</b>Mês sem medição registrada na planilha.</li>
+    <li><b>No prazo</b>O indicador segue o cronograma previsto.</li>
+    <li><b>Concluído</b>A medição do ciclo já foi encerrada.</li></ul></div>
+  <div class="sec"><h2>Indicadores de processo</h2><p>Mostram se as ações do projeto estão acontecendo como combinado com a rede: formações, participação das equipes, governança e avaliação das formações. São medidos ao longo do ano.</p>
+   <div class="graficos">${proc.map(i=>U.d[i.n].l.map(l=>grafico(uf,i,l)).join('')).join('')}</div></div>
+  ${com.length?`<div class="sec"><h2>Resultados da rede</h2><p>Retratos de oferta e trajetória dos estudantes, informados uma ou duas vezes por ano.</p>
+   <div class="resultados">${com.map(i=>`<article class="res"><div class="topo"><span class="cat">${i.cat}</span>${U.d[i.n].s?selo(U.d[i.n].s):''}</div><h3>${i.n}. ${esc(i.nome)}</h3><p class="v">${esc(U.d[i.n].l[0].v[0])}</p><p class="meta"><b>O que mede:</b> ${esc(i.det)}</p><button class="lig" data-ficha="${i.n}">Abrir ficha do indicador</button></article>`).join('')}</div></div>`:''}
+  <div class="sec"><h2>Próximas medições</h2><p>Indicadores cujo resultado ainda não está disponível. A coluna da direita mostra quando cada um é medido e a anotação mais recente da planilha.</p>
+   <div class="prox">${prev.map(i=>{const d=U.d[i.n],v=d.l[0].v[0];return `<button class="linha" data-ficha="${i.n}"><span class="n">${i.n}</span><span class="nome">${esc(i.nome)}<small>${esc(i.det)}</small></span><span class="uf"><span class="val">${esc(i.per)}</span>${v?`<span class="val sem">${esc(v)}</span>`:''}${d.s?selo(d.s):''}</span>${SETA}</button>`}).join('')}</div></div>`;
 }
 
 /* ---------- ficha ---------- */
@@ -466,15 +454,28 @@ function ficha(i){
 
 /* ---------- matriz ---------- */
 let filtroCat='Todas';
+const CATD={'Processos':'Execução das ações do projeto junto às redes: formações, participação das equipes, governança e avaliação das formações.','Transição Estratégica':'Expansão e conversão da oferta: matrículas em Ensino Médio Integral e em EMI+EPT integrado.','Qualidade':'Como o modelo integral está sendo implementado nas escolas e na secretaria.','Trajetória':'Permanência dos estudantes na escola: abandono e evasão.','Indicadores finalísticos':'Resultados de aprendizagem e de equidade que o projeto busca influenciar.'};
+const GLOSS=[['EMI','Ensino Médio Integral.'],['EPT','Educação Profissional e Tecnológica.'],['EMI+EPT integrado','Oferta de Ensino Médio Integral articulada à Educação Profissional e Tecnológica.'],['PADI','Pesquisa de Acompanhamento do Integral, aplicada nas escolas.'],['Faróis de Maturidade','Instrumento que avalia a maturidade da secretaria na implementação da política de Educação Integral.'],['IDEB','Índice de Desenvolvimento da Educação Básica.'],['SAEB','Sistema de Avaliação da Educação Básica.'],['INEP','Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira.'],['Censo Escolar','Levantamento anual de matrículas e escolas, realizado pelo INEP.'],['SEDUC / SEC','Secretaria estadual de educação.'],['MEC','Ministério da Educação.'],['IN','Instituto Natura.'],['ICE','Instituto de Corresponsabilidade pela Educação.'],['ISG','Instituto Sonho Grande.'],['Opta','Consultoria parceira nas formações e nos registros de acompanhamento.'],['PMO','Escritório de gestão do projeto.']];
 function vMatriz(){
   $('#v-matriz').innerHTML=`
-  <header class="cab"><h1>Matriz de indicadores</h1><p>A ficha completa de cada indicador: o que mede, de onde vem o dado, quem coleta, qual a meta e como o sucesso é descrito.</p></header>
-  <div><div class="filtros"><input class="busca" id="busca" type="search" placeholder="Buscar por nome, fonte ou responsável" aria-label="Buscar indicador">
+  <header class="cab"><h1>Matriz de indicadores</h1><p>Os 16 indicadores que o Projeto EMI+EPT acompanha na Bahia e no Pará. Cada ficha explica o que é medido, de onde vem o dado, quem coleta, qual a meta e como o sucesso é descrito.</p></header>
+  <div class="ler"><h2>O que cada campo da ficha significa</h2><ul>
+    <li><b>Detalhamento</b>O que o indicador mede, em termos práticos.</li>
+    <li><b>Meta</b>O resultado que se pretende alcançar no ciclo.</li>
+    <li><b>Visão de sucesso</b>Como a situação se parece quando a meta é atingida.</li>
+    <li><b>Periodicidade</b>De quanto em quanto tempo o indicador é medido.</li>
+    <li><b>Fonte</b>De onde vem a informação usada na medição.</li>
+    <li><b>Responsável</b>Quem coleta e acompanha o dado.</li></ul></div>
+  <div class="sec"><h2>As cinco categorias</h2>
+   <dl class="cats">${CATS.map(c=>`<div><dt>${c} <span>${IND.filter(i=>i.cat===c).length} indicador${IND.filter(i=>i.cat===c).length>1?'es':''}</span></dt><dd>${CATD[c]}</dd></div>`).join('')}</dl></div>
+  <div class="sec"><h2>Fichas dos indicadores</h2>
+   <div class="filtros" style="margin-top:16px"><input class="busca" id="busca" type="search" placeholder="Buscar por nome, fonte ou responsável" aria-label="Buscar indicador">
    ${['Todas',...CATS].map(c=>`<button class="ficha-chip" data-cat="${c}" aria-pressed="${c==='Todas'}">${c}</button>`).join('')}</div>
    <p class="total" id="total" aria-live="polite"></p>
    <div id="lista">${IND.map(i=>`<div class="item" data-n="${i.n}" data-cat="${i.cat}" data-txt="${esc([i.nome,i.det,i.fonte,i.resp,i.meta,i.cat,i.per].join(' ').toLowerCase())}">
      <button aria-expanded="false" aria-controls="d-${i.n}"><span class="n">${i.n}</span><span class="nome">${esc(i.nome)}</span><span class="cat">${i.cat}</span><span class="mais" aria-hidden="true"></span></button>
-     <div class="dobra" id="d-${i.n}"><div><div class="miolo">${ficha(i)}</div></div></div></div>`).join('')}</div></div>`;
+     <div class="dobra" id="d-${i.n}"><div><div class="miolo">${ficha(i)}</div></div></div></div>`).join('')}</div></div>
+  <div class="sec"><h2>Siglas e termos</h2><dl class="gloss">${GLOSS.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('')}</dl></div>`;
   filtrar();
 }
 function filtrar(){
@@ -484,11 +485,11 @@ function filtrar(){
 }
 
 /* ---------- navegação ---------- */
-const ROTAS=['geral','bahia','para','comparativo','matriz'];
+const ROTAS=['bahia','para','matriz'];
 function trilho(){const b=$('.menu button[aria-current="page"]'),t=$('.menu .trilho');if(!b)return;
   t.style.width=b.offsetWidth+'px';t.style.height=b.offsetHeight+'px';t.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
 function ir(r,push=true){
-  if(!ROTAS.includes(r))r='geral';
+  if(!ROTAS.includes(r))r='bahia';
   $$('.menu button').forEach(b=>b.dataset.ir===r?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   trilho();
   $$('.vista').forEach(v=>v.classList.remove('ativa','entrando','pronto'));
@@ -529,9 +530,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#gaveta').classL
 addEventListener('resize',trilho);
 addEventListener('hashchange',()=>ir(location.hash.slice(1),false));
 
-vGeral();vEstado('ba');vEstado('pa');vComp();vMatriz();
+vEstado('ba');vEstado('pa');vMatriz();
 $('.menu .trilho').style.transition='none';
-ir(location.hash.slice(1)||'geral',false);
+ir(location.hash.slice(1)||'bahia',false);
 requestAnimationFrame(()=>{$('.menu .trilho').style.transition=''});
 if(document.fonts)document.fonts.ready.then(trilho);
 </script>
